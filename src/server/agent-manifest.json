@@ -1,0 +1,496 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "WAW PoC Service",
+    "description": "Proof of Concept service demonstrating World Agent Web protocols",
+    "provider": "WAW Project",
+    "contact": "chiaradiafederico0@gmail.com"
+  },
+  "agents": [
+    {
+      "id": "echo-service",
+      "type": "query",
+      "name": "Echo Service",
+      "description": "Simple service that echoes back your message with metadata",
+      "endpoint": "/api/agent/echo-service",
+      "capabilities": [
+        {
+          "id": "echo",
+          "description": "Returns the input message with timestamp",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "The message to echo back"
+              }
+            },
+            "required": ["message"]
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "echo": {
+                "type": "string",
+                "description": "The echoed message"
+              },
+              "timestamp": {
+                "type": "string",
+                "description": "When the message was received"
+              },
+              "length": {
+                "type": "integer",
+                "description": "Length of the message"
+              }
+            },
+            "required": ["echo", "timestamp", "length"]
+          }
+        }
+      ],
+      "pricing": {
+        "type": "free"
+      },
+      "authentication": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "calculator-service",
+      "type": "action",
+      "name": "Calculator Service",
+      "description": "Performs mathematical calculations",
+      "endpoint": "/api/agent/calculator-service",
+      "capabilities": [
+        {
+          "id": "calculate",
+          "description": "Evaluates a mathematical expression",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "expression": {
+                "type": "string",
+                "description": "Mathematical expression to evaluate (e.g., '2 + 2', '10 * 5')"
+              }
+            },
+            "required": ["expression"]
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "number",
+                "description": "The calculation result"
+              },
+              "expression": {
+                "type": "string",
+                "description": "The original expression"
+              }
+            },
+            "required": ["result", "expression"]
+          }
+        },
+        {
+          "id": "statistics",
+          "description": "Calculate statistics for a list of numbers",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "numbers": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "Array of numbers to analyze"
+              }
+            },
+            "required": ["numbers"]
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "mean": {
+                "type": "number"
+              },
+              "median": {
+                "type": "number"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "count": {
+                "type": "integer"
+              }
+            },
+            "required": ["mean", "median", "min", "max", "count"]
+          }
+        }
+      ],
+      "pricing": {
+        "type": "free"
+      },
+      "authentication": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "weather-service",
+      "type": "query",
+      "name": "Weather Information Service",
+      "description": "Provides current weather and forecasts for cities worldwide",
+      "endpoint": "/api/agent/weather-service",
+      "capabilities": [
+        {
+          "id": "current-weather",
+          "description": "Get current weather conditions for a city",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string",
+                "description": "City name (e.g., 'London', 'New York')"
+              },
+              "units": {
+                "type": "string",
+                "enum": ["metric", "imperial"],
+                "default": "metric",
+                "description": "Temperature units (metric=Celsius, imperial=Fahrenheit)"
+              }
+            },
+            "required": ["city"]
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              },
+              "temperature": {
+                "type": "number"
+              },
+              "feels_like": {
+                "type": "number"
+              },
+              "humidity": {
+                "type": "integer"
+              },
+              "pressure": {
+                "type": "integer"
+              },
+              "description": {
+                "type": "string"
+              },
+              "wind_speed": {
+                "type": "number"
+              },
+              "wind_direction": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string"
+              },
+              "units": {
+                "type": "string"
+              }
+            },
+            "required": ["city", "country", "temperature", "description"]
+          }
+        },
+        {
+          "id": "forecast",
+          "description": "Get weather forecast for upcoming days",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string",
+                "description": "City name"
+              },
+              "days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "default": 3,
+                "description": "Number of days to forecast (1-5)"
+              },
+              "units": {
+                "type": "string",
+                "enum": ["metric", "imperial"],
+                "default": "metric"
+              }
+            },
+            "required": ["city"]
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              },
+              "forecast": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    },
+                    "temperature_high": {
+                      "type": "number"
+                    },
+                    "temperature_low": {
+                      "type": "number"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "precipitation_chance": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "units": {
+                "type": "string"
+              }
+            },
+            "required": ["city", "country", "forecast"]
+          }
+        }
+      ],
+      "pricing": {
+        "type": "free"
+      },
+      "authentication": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "booking-service",
+      "type": "action",
+      "name": "Restaurant Booking Service",
+      "description": "Search restaurants and manage table bookings",
+      "endpoint": "/api/agent/booking-service",
+      "capabilities": [
+        {
+          "id": "search-restaurants",
+          "description": "Search for restaurants by cuisine, location, or capacity",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "cuisine": {
+                "type": "string",
+                "description": "Cuisine type (e.g., 'Italian', 'Japanese')"
+              },
+              "location": {
+                "type": "string",
+                "description": "Location area"
+              },
+              "min_capacity": {
+                "type": "integer",
+                "description": "Minimum seating capacity"
+              }
+            }
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "restaurants": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "cuisine": {
+                      "type": "string"
+                    },
+                    "capacity": {
+                      "type": "integer"
+                    },
+                    "location": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "count": {
+                "type": "integer"
+              }
+            },
+            "required": ["restaurants", "count"]
+          }
+        },
+        {
+          "id": "check-availability",
+          "description": "Check table availability for a specific date and time",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "restaurant_name": {
+                "type": "string",
+                "description": "Restaurant identifier"
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "Date in YYYY-MM-DD format"
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$",
+                "description": "Time in HH:MM format (24-hour)"
+              },
+              "party_size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "Number of people"
+              }
+            },
+            "required": ["restaurant_name", "date", "time", "party_size"]
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "available": {
+                "type": "boolean"
+              },
+              "restaurant": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              },
+              "party_size": {
+                "type": "integer"
+              },
+              "available_tables": {
+                "type": "integer"
+              }
+            },
+            "required": ["available", "restaurant", "date", "time"]
+          }
+        },
+        {
+          "id": "create-booking",
+          "description": "Create a new restaurant booking",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "restaurant_name": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
+              },
+              "party_size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "customer_name": {
+                "type": "string"
+              },
+              "customer_phone": {
+                "type": "string"
+              },
+              "special_requests": {
+                "type": "string"
+              }
+            },
+            "required": ["restaurant_name", "date", "time", "party_size", "customer_name", "customer_phone"]
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "booking_id": {
+                "type": "string"
+              },
+              "restaurant": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              },
+              "party_size": {
+                "type": "integer"
+              },
+              "customer_name": {
+                "type": "string"
+              },
+              "table_number": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string"
+              }
+            },
+            "required": ["booking_id", "restaurant", "date", "time", "status"]
+          }
+        },
+        {
+          "id": "cancel-booking",
+          "description": "Cancel an existing booking",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "restaurant_name": {
+                "type": "string"
+              },
+              "booking_id": {
+                "type": "string",
+                "description": "The booking confirmation ID"
+              }
+            },
+            "required": ["restaurant_name", "booking_id"]
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "booking_id": {
+                "type": "string"
+              },
+              "restaurant": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "cancelled_at": {
+                "type": "string"
+              }
+            },
+            "required": ["booking_id", "status"]
+          }
+        }
+      ],
+      "pricing": {
+        "type": "free"
+      },
+      "authentication": {
+        "type": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WAW Agent Manifest Schema",
+  "type": "object",
+  "required": ["version", "metadata", "agents"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "WAW version (e.g., '1.0')"
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["name", "description"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable name of the service"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of what this service provides"
+        },
+        "provider": {
+          "type": "string",
+          "description": "Organization or person providing this service"
+        },
+        "contact": {
+          "type": "string",
+          "format": "email"
+        },
+        "terms_of_service": {
+          "type": "string",
+          "format": "uri"
+        },
+        "privacy_policy": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name", "description", "endpoint", "capabilities", "pricing", "authentication"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Unique identifier for this agent"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["query", "action", "subscription"],
+            "description": "Type of agent capability"
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable name"
+          },
+          "description": {
+            "type": "string",
+            "description": "What this agent does"
+          },
+          "endpoint": {
+            "type": "string",
+            "format": "uri",
+            "description": "Base URL for invoking this agent"
+          },
+          "capabilities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "description", "input_schema", "output_schema"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "input_schema": {
+                  "type": "object",
+                  "description": "JSON Schema for input parameters"
+                },
+                "output_schema": {
+                  "type": "object",
+                  "description": "JSON Schema for output"
+                },
+                "constraints": {
+                  "type": "object",
+                  "description": "Additional constraints or requirements"
+                }
+              }
+            }
+          },
+          "pricing": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["free", "fixed", "x402", "usage"]
+              },
+              "amount": {
+                "type": "number"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "per_call": {
+                "type": "number"
+              }
+            }
+          },
+          "authentication": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["none", "api_key", "oauth2", "jwt"]
+              },
+              "header": {
+                "type": "string"
+              },
+              "authorization_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
